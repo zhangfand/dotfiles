@@ -1,1 +1,7 @@
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
+# Names this Mac in Claude Code's telemetry (zhangfand/agent-telemetry#1, D2).
+# The devbox names itself in its own config, so settings.json cannot hold it.
+if [[ $OSTYPE == darwin* ]]; then
+  export OTEL_RESOURCE_ATTRIBUTES=machine=mac
+fi
